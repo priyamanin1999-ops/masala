@@ -40,6 +40,8 @@ export type Dish = {
   rating?: number // local: optional
   /** local: short text shown in the badge instead of the rating, e.g. "100g". */
   badge?: string
+  /** local: small pack image shown in the card next to the badge text (replaces the star tile). */
+  packet?: string
   chef: string
   /** Kitchen or restaurant, under the chef's name. */
   kitchen?: string
@@ -195,6 +197,8 @@ const CSS =
   ".dsh-body{grid-area:1/1;visibility:hidden}" +
   ".dsh-rate{position:relative;height:62px;margin:0 0 14px 6px}" +
   ".dsh-badge{position:absolute;left:0;top:0;width:46px;height:62px;border-radius:10px}" +
+  ".dsh-badge.dsh-pk{width:auto;background:none!important;overflow:visible}" +
+  ".dsh-pk img{display:block;height:62px;width:auto;filter:drop-shadow(0 4px 6px rgba(0,0,0,.25))}" +
   ".dsh-badge svg{position:absolute;left:17px;bottom:9px;width:12px;height:12px;fill:var(--color-foreground);opacity:.8}" +
   ".dsh-num{position:absolute;left:10px;top:4px;font-size:36px;font-weight:700;letter-spacing:-.04em;line-height:1}" +
   // local: text badge (weight / stock) instead of the rating number
@@ -548,9 +552,13 @@ export function DishOrbitCarousel({
             {dishes.map((d, i) => (
               <div key={i} ref={(el) => { bodies.current[i] = el }} className="dsh-body" aria-hidden={i !== index}>
                 <div className="dsh-rate">
-                  <div className="dsh-badge" style={{ background: d.accent }}>
-                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2.5 2.9 6 6.6.8-4.9 4.6 1.3 6.6L12 17.2l-5.9 3.3 1.3-6.6-4.9-4.6 6.6-.8z" /></svg>
-                  </div>
+                  {d.packet ? (
+                    <div className="dsh-badge dsh-pk"><img src={d.packet} alt="" width={35} height={62} draggable={false} /></div>
+                  ) : (
+                    <div className="dsh-badge" style={{ background: d.accent }}>
+                      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2.5 2.9 6 6.6.8-4.9 4.6 1.3 6.6L12 17.2l-5.9 3.3 1.3-6.6-4.9-4.6 6.6-.8z" /></svg>
+                    </div>
+                  )}
                   {d.badge != null ? (
                     <span className="dsh-tag">{d.badge}</span>
                   ) : d.rating != null ? (

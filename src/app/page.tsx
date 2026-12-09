@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import ContactBlock from "@/components/ContactBlock";
 import ProductOrbitHero from "@/components/ProductOrbitHero";
@@ -16,10 +17,13 @@ const Heading = ({ eyebrow, title, href }: { eyebrow: string; title: string; hre
   </div>
 );
 
+// Hero carousel only: bowl-only art for these products (public/hero/<slug>-bowl.svg).
+const heroBowls = new Set(["turmeric-powder", "chilli-powder", "coriander-powder", "sambar-powder", "biryani-masala", "rasam-powder", "idli-podi"]);
+
 export default function Home() {
   const hero = heroSlugs.map(getProduct).filter((p) => p !== undefined).map((p) => ({
     slug: p.slug, name: p.name, categoryName: getCategory(p.category).name, categoryHref: getCategory(p.category).href,
-    description: p.description, ingredients: p.ingredients, weights: p.weights, inStock: p.inStock, accent: p.accent, image: packImage(p),
+    description: p.description, ingredients: p.ingredients, weights: p.weights, inStock: p.inStock, accent: p.accent, image: heroBowls.has(p.slug) ? `/hero/${p.slug}-bowl.svg` : packImage(p), pack: packImage(p),
   }));
   return (
     <>
@@ -71,8 +75,8 @@ export default function Home() {
       <section className="mx-auto grid max-w-7xl items-center gap-12 px-4 py-24 md:grid-cols-2">
         <div className="relative aspect-square">
           <div className="spin-slow absolute inset-0 rounded-full border-2 border-dashed border-turmeric/50" />
-          <div className="absolute inset-10 grid place-items-center rounded-full bg-gradient-to-br from-turmeric/40 to-chilli/30">
-            <p className="px-8 text-center font-display text-4xl font-bold">Authentic Taste<span className="block text-xl font-normal">in Every Spoon</span></p>
+          <div className="absolute inset-10 overflow-hidden rounded-full shadow-xl">
+            <Image src="/story-spices.jpg" alt="Wooden bowls of turmeric, chilli, coriander and pepper with a granite mortar" fill sizes="(min-width:768px) 40vw, 90vw" className="object-cover" />
           </div>
         </div>
         <div>

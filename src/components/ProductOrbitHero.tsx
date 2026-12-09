@@ -4,7 +4,7 @@ import DishOrbitCarousel, { type Dish } from "@/components/ui/dish-orbit-carouse
 
 export type HeroProduct = {
   slug: string; name: string; categoryName: string; categoryHref: string; description: string;
-  ingredients: string[]; weights: string[]; inStock: boolean; accent: string; image: string;
+  ingredients: string[]; weights: string[]; inStock: boolean; accent: string; image: string; pack: string;
 };
 
 /** Maps catalogue products onto the DishOrbitCarousel's dish fields. */
@@ -17,6 +17,7 @@ export default function ProductOrbitHero({ items }: { items: HeroProduct[] }) {
       title: words.length && subtitle !== p.name ? words.join(" ") : p.categoryName,
       subtitle,
       image: p.image,
+      packet: p.pack,
       alt: `${p.name} pack`,
       eyebrow: p.categoryName,
       label: p.name,

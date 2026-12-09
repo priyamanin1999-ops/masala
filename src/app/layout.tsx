@@ -1,11 +1,11 @@
 import type { Metadata } from "next";
-import { Manrope, Outfit } from "next/font/google";
+import { Manrope, Playfair_Display } from "next/font/google";
 import Footer from "@/components/Footer";
 import Header from "@/components/Header";
 import { BRAND, TAGLINE } from "@/data/products";
 import "./globals.css";
 
-const outfit = Outfit({ variable: "--font-outfit", subsets: ["latin"] });
+const outfit = Playfair_Display({ variable: "--font-outfit", subsets: ["latin"], weight: ["600", "700", "800", "900"] });
 const body = Manrope({ variable: "--font-body", subsets: ["latin"] });
 
 export const metadata: Metadata = {
