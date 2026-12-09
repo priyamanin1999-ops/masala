@@ -1,0 +1,30 @@
+@import "tailwindcss";
+
+@theme {
+  --color-cream: #FBF5E9;
+  --color-cream-dark: #F2E7D0;
+  --color-turmeric: #E0A526;
+  --color-chilli: #B3261E;
+  --color-earth: #3E2516;
+  --color-earth-soft: #7A5A44;
+  --color-leaf: #4F6B2E;
+  --font-display: var(--font-outfit), ui-sans-serif, system-ui, sans-serif; /* headings */
+  --font-sans: var(--font-body), ui-sans-serif, system-ui, sans-serif; /* body text */
+  /* shadcn-style tokens used by components/ui */
+  --color-background: #FBF5E9;
+  --color-foreground: #3E2516;
+  --color-primary: #B3261E;
+  --color-muted-foreground: #7A5A44;
+}
+
+:root { --header-h: 65px; --dsh-top: var(--header-h); }
+@media (min-width: 1024px) { :root { --header-h: 114px; } }
+
+body { background: var(--color-cream); color: var(--color-earth); }
+html { scroll-behavior: smooth; }
+
+@keyframes rise { from { opacity: 0; transform: translateY(24px); filter: blur(6px); } to { opacity: 1; transform: none; filter: none; } }
+.rise { animation: rise .7s cubic-bezier(.2,.8,.2,1) both; }
+@keyframes spin-slow { to { transform: rotate(360deg); } }
+.spin-slow { animation: spin-slow 60s linear infinite; }
+@media (prefers-reduced-motion: reduce) { .rise, .spin-slow { animation: none; } }
